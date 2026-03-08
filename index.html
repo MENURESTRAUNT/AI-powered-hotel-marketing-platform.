@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuestIQ — AI-Powered Hotel Marketing Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC7A;
+    --gold-dark: #9A7A2E;
+    --deep: #0A0A0F;
+    --surface: #111118;
+    --surface2: #16161F;
+    --surface3: #1C1C28;
+    --border: rgba(201,168,76,0.15);
+    --border-bright: rgba(201,168,76,0.35);
+    --text: #F0EDE6;
+    --text-muted: rgba(240,237,230,0.55);
+    --text-dim: rgba(240,237,230,0.3);
+    --white: #FAFAF8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: linear-gradient(180deg, rgba(10,10,15,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    padding: 10px 28px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--deep); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 80% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      linear-gradient(135deg, #0A0A0F 0%, #0F0F18 40%, #0A0A0F 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 70% 70% at 60% 50%, black 0%, transparent 80%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 650px;
+    animation: heroIn 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px;
+    border: 1px solid var(--border-bright);
+    background: rgba(201,168,76,0.06);
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    color: var(--white);
+  }
+
+  .hero h1 em {
+    font-style: italic; color: var(--gold);
+  }
+
+  .hero p {
+    font-size: 1.05rem; line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 44px;
+  }
+
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    padding: 16px 36px;
+    background: var(--gold);
+    color: var(--deep);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border: none; cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+    position: relative; overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.2);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.3); }
+
+  .btn-secondary {
+    padding: 16px 36px;
+    background: transparent;
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1px solid rgba(240,237,230,0.2);
+    cursor: pointer; transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: absolute; right: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 52%; height: 80vh;
+    animation: heroVisIn 1.4s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  @keyframes heroVisIn {
+    from { opacity: 0; transform: translateY(-40%) translateX(40px); }
+    to { opacity: 1; transform: translateY(-50%) translateX(0); }
+  }
+
+  .hotel-visual {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg,
+      rgba(16,14,10,0.9) 0%,
+      rgba(201,168,76,0.05) 50%,
+      rgba(16,14,10,0.8) 100%);
+    border-left: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+
+  .hotel-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(201,168,76,0.02) 40px,
+        rgba(201,168,76,0.02) 41px
+      );
+  }
+
+  /* Floating dashboard card */
+  .floating-card {
+    position: absolute;
+    background: var(--surface2);
+    border: 1px solid var(--border-bright);
+    padding: 20px 24px;
+    border-radius: 2px;
+    backdrop-filter: blur(20px);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .card-1 { top: 15%; left: 8%; animation-delay: 0s; }
+  .card-2 { top: 42%; right: 6%; animation-delay: 2s; }
+  .card-3 { bottom: 18%; left: 12%; animation-delay: 4s; }
+
+  .card-label {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .card-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 500; color: var(--white);
+  }
+  .card-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+  .card-campaign {
+    display: flex; flex-direction: column; gap: 8px;
+    min-width: 200px;
+  }
+
+  .campaign-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.78rem; color: var(--text-muted);
+  }
+  .campaign-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+  .campaign-bar {
+    height: 3px; background: rgba(201,168,76,0.15); flex: 1; border-radius: 2px; overflow: hidden;
+  }
+  .campaign-fill { height: 100%; background: var(--gold); border-radius: 2px; }
+
+  /* SECTION STYLES */
+  section { padding: 100px 60px; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    padding-left: 24px; position: relative;
+  }
+  .section-tag::before {
+    content: '';
+    position: absolute; left: 0; top: 50%;
+    width: 16px; height: 1px; background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; line-height: 1.15;
+    color: var(--white); margin-bottom: 20px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-sub {
+    font-size: 1rem; line-height: 1.7;
+    color: var(--text-muted); max-width: 560px;
+  }
+
+  /* PROBLEM SECTION */
+  .problem-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; margin-top: 60px;
+  }
+
+  .problem-cards { display: flex; flex-direction: column; gap: 16px; }
+
+  .problem-card {
+    padding: 24px 28px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .problem-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--gold-dark);
+    transition: background 0.3s;
+  }
+
+  .problem-card:hover { border-color: var(--border-bright); transform: translateX(4px); }
+  .problem-card:hover::before { background: var(--gold); }
+
+  .problem-icon { font-size: 1.2rem; margin-bottom: 8px; }
+  .problem-card h4 { font-size: 0.9rem; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .problem-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+  .problem-stat {
+    text-align: center; padding: 40px;
+    border: 1px solid var(--border-bright);
+    background: linear-gradient(135deg, var(--surface2) 0%, rgba(201,168,76,0.04) 100%);
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.5rem; font-weight: 300; color: var(--gold);
+    display: block; line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 8px; display: block; }
+
+  .stat-group { display: flex; flex-direction: column; gap: 24px; }
+
+  /* SOLUTION SECTION */
+  .solution-section { background: var(--deep); }
+
+  .solution-flow {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 60px;
+  }
+
+  .flow-step {
+    padding: 40px 32px;
+    background: var(--deep);
+    position: relative; transition: background 0.3s;
+  }
+  .flow-step:hover { background: var(--surface); }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; color: var(--border-bright);
+    line-height: 1; margin-bottom: 16px;
+    transition: color 0.3s;
+  }
+  .flow-step:hover .step-num { color: var(--gold); }
+
+  .flow-step h3 { font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 12px; color: var(--text); }
+  .flow-step p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+  .crm-tags {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+  }
+  .crm-tag {
+    padding: 4px 12px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    font-size: 0.72rem; letter-spacing: 0.08em; color: var(--gold);
+  }
+
+  /* FEATURES SECTION */
+  .features-section { background: var(--surface); }
+
+  .features-header { margin-bottom: 70px; }
+
+  .feature-block {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    padding: 60px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-block:last-child { border-bottom: none; }
+  .feature-block.reverse { direction: rtl; }
+  .feature-block.reverse > * { direction: ltr; }
+
+  .feature-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem; letter-spacing: 0.15em; color: var(--gold);
+    margin-bottom: 16px; display: block;
+  }
+
+  .feature-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; font-weight: 400; color: var(--white);
+    margin-bottom: 16px; line-height: 1.2;
+  }
+
+  .feature-block p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 24px; }
+
+  .feature-ui {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 28px; position: relative;
+  }
+
+  /* Guest profile card */
+  .guest-profile {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .guest-avatar {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--deep); font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .guest-name { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+  .guest-meta { font-size: 0.75rem; color: var(--text-muted); }
+
+  .ai-message {
+    padding: 16px 20px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.04));
+    border: 1px solid rgba(201,168,76,0.25);
+    border-left: 3px solid var(--gold);
+    font-size: 0.85rem; color: var(--text); line-height: 1.5;
+    font-style: italic;
+  }
+
+  .ai-label {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px; font-style: normal;
+  }
+
+  /* Segments */
+  .segments-list { display: flex; flex-direction: column; gap: 10px; }
+  .segment-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .segment-row:hover { border-color: var(--border-bright); }
+
+  .seg-icon { font-size: 1rem; width: 28px; text-align: center; }
+  .seg-name { font-size: 0.82rem; color: var(--text); flex: 1; }
+  .seg-count { font-size: 0.75rem; color: var(--text-muted); }
+  .seg-badge {
+    padding: 2px 10px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    font-size: 0.68rem; color: var(--gold);
+  }
+
+  /* Timing cards */
+  .timing-cards { display: flex; flex-direction: column; gap: 12px; }
+  .timing-card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    background: var(--surface3);
+    transition: all 0.3s;
+  }
+  .timing-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+  .timing-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .timing-text { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+  .timing-text strong { color: var(--text); font-weight: 500; }
+
+  /* DASHBOARD SECTION */
+  .dashboard-section {
+    background: var(--deep);
+    padding: 100px 60px;
+  }
+
+  .dashboard-header { text-align: center; margin-bottom: 60px; }
+  .dashboard-header .section-tag { display: block; margin-bottom: 16px; }
+
+  .dashboard-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .dashboard-topbar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 14px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #FF5F57; }
+  .dot-yellow { background: #FEBC2E; }
+  .dot-green { background: #28C840; }
+
+  .topbar-title {
+    margin-left: 12px;
+    font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.08em;
+  }
+
+  .topbar-badges { margin-left: auto; display: flex; gap: 10px; }
+  .topbar-badge {
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    font-size: 0.68rem; color: var(--text-dim); letter-spacing: 0.08em;
+  }
+
+  .dashboard-body { display: grid; grid-template-columns: 220px 1fr; min-height: 500px; }
+
+  .dash-sidebar {
+    background: var(--surface2);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+  }
+
+  .sidebar-section { margin-bottom: 32px; }
+  .sidebar-label {
+    padding: 0 20px;
+    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-dim); margin-bottom: 8px; display: block;
+  }
+
+  .sidebar-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 20px;
+    font-size: 0.8rem; color: var(--text-muted);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .sidebar-item:hover, .sidebar-item.active {
+    background: rgba(201,168,76,0.06);
+    color: var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+  .sidebar-item .icon { width: 16px; text-align: center; }
+
+  .dash-main { padding: 28px; }
+
+  .metrics-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px; margin-bottom: 28px;
+  }
+
+  .metric-card {
+    padding: 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+  }
+  .metric-card:hover { border-color: var(--border-bright); }
+
+  .metric-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; }
+  .metric-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 400; color: var(--white);
+  }
+  .metric-value.gold { color: var(--gold); }
+  .metric-change { font-size: 0.72rem; color: #4CAF50; margin-top: 4px; }
+
+  .dash-charts { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; margin-bottom: 16px; }
+
+  .chart-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+
+  .chart-title { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px; }
+
+  /* Donut chart */
+  .donut-chart {
+    display: flex; align-items: center; gap: 20px;
+  }
+
+  .donut {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #C9A84C 0% 31%,
+      #E8CC7A 31% 56%,
+      #9A7A2E 56% 74%,
+      rgba(201,168,76,0.4) 74% 88%,
+      rgba(201,168,76,0.2) 88% 100%
+    );
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; position: relative;
+  }
+  .donut::after {
+    content: '';
+    position: absolute; width: 60px; height: 60px;
+    background: var(--surface2); border-radius: 50%;
+  }
+
+  .donut-legend { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: var(--text-muted); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Campaign table */
+  .campaign-table { width: 100%; border-collapse: collapse; }
+  .campaign-table th {
+    text-align: left; padding: 8px 12px;
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-dim); border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+  .campaign-table td {
+    padding: 12px;
+    font-size: 0.8rem; color: var(--text-muted);
+    border-bottom: 1px solid rgba(201,168,76,0.05);
+    transition: color 0.2s;
+  }
+  .campaign-table tr:hover td { color: var(--text); background: rgba(201,168,76,0.02); }
+  .campaign-table .revenue { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; }
+  .campaign-table .status-badge {
+    padding: 2px 10px;
+    background: rgba(76,175,80,0.1);
+    border: 1px solid rgba(76,175,80,0.3);
+    font-size: 0.65rem; color: #4CAF50;
+  }
+
+  /* AUTOMATION */
+  .automation-section { background: var(--surface); }
+
+  .rules-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 20px; margin-top: 60px;
+  }
+
+  .rule-card {
+    padding: 32px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .rule-card:hover { border-color: var(--border-bright); transform: translateY(-3px); }
+
+  .rule-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .rule-card:hover::after { opacity: 1; }
+
+  .rule-trigger {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .rule-label {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .rule-icon { font-size: 1.2rem; }
+
+  .rule-if {
+    font-size: 0.8rem; color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .rule-if strong { color: var(--text); }
+
+  .rule-then {
+    font-size: 0.82rem; color: var(--text);
+    padding: 10px 14px;
+    border: 1px dashed rgba(201,168,76,0.25);
+    background: rgba(201,168,76,0.04);
+    margin-top: 10px;
+  }
+
+  .arrow { color: var(--gold); margin: 8px 0; font-size: 1rem; }
+
+  /* BENEFITS */
+  .benefits-section { background: var(--deep); }
+
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 60px;
+  }
+
+  .benefit-item {
+    padding: 40px 32px;
+    background: var(--deep);
+    text-align: center;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .benefit-item:hover { background: var(--surface); }
+
+  .benefit-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: var(--gold);
+    display: block; margin-bottom: 8px;
+  }
+  .benefit-item h4 { font-size: 0.85rem; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+  .benefit-item p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* PRICING */
+  .pricing-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+
+  .pricing-card {
+    padding: 40px 36px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    position: relative; transition: all 0.4s;
+  }
+  .pricing-card:hover { transform: translateY(-6px); border-color: var(--border-bright); }
+
+  .pricing-card.featured {
+    background: linear-gradient(160deg, var(--surface2) 0%, rgba(201,168,76,0.06) 100%);
+    border-color: var(--gold);
+  }
+
+  .featured-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    padding: 4px 20px;
+    background: var(--gold);
+    color: var(--deep);
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .plan-name {
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 12px;
+  }
+
+  .plan-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 300; color: var(--white);
+    margin-bottom: 4px;
+  }
+  .plan-price span { font-size: 1rem; color: var(--text-muted); }
+
+  .plan-period { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 32px; }
+
+  .plan-features { list-style: none; margin-bottom: 36px; display: flex; flex-direction: column; gap: 12px; }
+  .plan-features li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.82rem; color: var(--text-muted);
+  }
+  .plan-features li::before {
+    content: '◆'; color: var(--gold); font-size: 0.5rem; flex-shrink: 0;
+  }
+
+  .plan-btn {
+    display: block; width: 100%;
+    padding: 14px;
+    text-align: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; text-decoration: none;
+    border: 1px solid var(--gold); color: var(--gold);
+    background: transparent;
+  }
+  .pricing-card.featured .plan-btn,
+  .plan-btn:hover {
+    background: var(--gold); color: var(--deep);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 80px 60px 40px;
+  }
+
+  .footer-cta {
+    text-align: center;
+    padding: 70px 40px;
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(201,168,76,0.06) 50%, var(--surface) 100%);
+    border: 1px solid var(--border-bright);
+    margin-bottom: 70px;
+    position: relative; overflow: hidden;
+  }
+
+  .footer-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .footer-cta h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 300; color: var(--white);
+    margin-bottom: 16px; position: relative;
+  }
+  .footer-cta p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 36px; position: relative; }
+
+  .demo-form {
+    display: flex; gap: 12px; justify-content: center;
+    flex-wrap: wrap; position: relative;
+  }
+
+  .demo-input {
+    padding: 14px 20px;
+    background: var(--deep);
+    border: 1px solid var(--border-bright);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    width: 240px;
+    outline: none; transition: border-color 0.3s;
+  }
+  .demo-input:focus { border-color: var(--gold); }
+  .demo-input::placeholder { color: var(--text-dim); }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 50px;
+  }
+
+  .footer-brand .nav-logo { font-size: 1.4rem; display: block; margin-bottom: 16px; }
+  .footer-brand p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
+
+  .footer-col h5 {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    font-size: 0.82rem; color: var(--text-dim); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.72rem; color: var(--text-dim);
+  }
+
+  /* UTILITY */
+  .divider {
+    display: flex; align-items: center; gap: 16px;
+    margin: 20px 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-text { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--text-dim); }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 20px 32px; }
+    .nav-links { display: none; }
+    section { padding: 70px 32px; }
+    .hero { padding: 120px 32px 60px; }
+    .hero-visual { display: none; }
+    .hero-content { max-width: 100%; }
+    .problem-grid { grid-template-columns: 1fr; gap: 40px; }
+    .solution-flow { grid-template-columns: 1fr; }
+    .feature-block { grid-template-columns: 1fr; gap: 40px; direction: ltr; }
+    .feature-block.reverse { direction: ltr; }
+    .metrics-row { grid-template-columns: repeat(2, 1fr); }
+    .dash-charts { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin-left: auto; margin-right: auto; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .rules-grid { grid-template-columns: 1fr; }
+    .dashboard-section { padding: 70px 32px; }
+    .dashboard-body { grid-template-columns: 1fr; }
+    .dash-sidebar { display: none; }
+    footer { padding: 60px 32px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Guest<span>IQ</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#automation">Automation</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <a href="#demo" class="nav-cta">Book Demo</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">AI-Powered Hotel Marketing Platform</div>
+    <h1>Turn Past Guests Into<br><em>Repeat Guests</em><br>With AI</h1>
+    <p>AI-powered personalized marketing that automatically sends the right offer to the right guest at the right time — driving direct bookings and lasting loyalty.</p>
+    <div class="hero-btns">
+      <a href="#dashboard" class="btn-primary">View Live Demo</a>
+      <a href="#features" class="btn-secondary">See How It Works</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hotel-visual">
+      <div class="floating-card card-1">
+        <div class="card-label">Campaign Revenue</div>
+        <div class="card-value">₹48.5L</div>
+        <div class="card-sub">This quarter · ↑ 34% YoY</div>
+      </div>
+
+      <div class="floating-card card-2">
+        <div class="card-label">Active Campaigns</div>
+        <div class="card-value">18</div>
+        <div class="card-sub">Running across 5 segments</div>
+        <div style="margin-top:14px;" class="card-campaign">
+          <div class="campaign-item">
+            <div class="campaign-dot"></div>
+            <span style="flex:1;font-size:.72rem;color:var(--text-muted)">Spa Retreat</span>
+            <div class="campaign-bar"><div class="campaign-fill" style="width:78%"></div></div>
+          </div>
+          <div class="campaign-item">
+            <div class="campaign-dot"></div>
+            <span style="flex:1;font-size:.72rem;color:var(--text-muted)">Family Escape</span>
+            <div class="campaign-bar"><div class="campaign-fill" style="width:62%"></div></div>
+          </div>
+          <div class="campaign-item">
+            <div class="campaign-dot"></div>
+            <span style="flex:1;font-size:.72rem;color:var(--text-muted)">Corporate Stay</span>
+            <div class="campaign-bar"><div class="campaign-fill" style="width:51%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-card card-3">
+        <div class="card-label">Direct Bookings</div>
+        <div class="card-value">624</div>
+        <div class="card-sub">Generated this month · ↑ 28%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+  <div class="section-tag">The Challenge</div>
+  <h2 class="section-title">Hotels Lose Repeat Guests<br>Without <em>Smart Marketing</em></h2>
+  <p class="section-sub">Without intelligent automation, hotels spend on OTAs, send generic emails, and watch loyal guests book elsewhere.</p>
+
+  <div class="problem-grid">
+    <div class="problem-cards reveal">
+      <div class="problem-card">
+        <div class="problem-icon">🔄</div>
+        <h4>Guests Stay Once and Never Return</h4>
+        <p>Most hotels fail to re-engage past guests with meaningful, personalized outreach after checkout.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📧</div>
+        <h4>Generic Email Marketing Gets Ignored</h4>
+        <p>Bulk email blasts with no personalization achieve less than 8% open rates and near-zero conversions.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">👥</div>
+        <h4>Marketing Teams Can't Scale Personalization</h4>
+        <p>Manually personalizing offers for thousands of guests is simply impossible without AI automation.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">💸</div>
+        <h4>OTA Commissions Erode Revenue</h4>
+        <p>Hotels pay 15–25% commission on every OTA booking — revenue that belongs in your pocket.</p>
+      </div>
+    </div>
+
+    <div class="stat-group reveal reveal-delay-2">
+      <div class="problem-stat">
+        <span class="stat-number">73%</span>
+        <span class="stat-label">of hotel guests never return without targeted re-engagement</span>
+      </div>
+      <div class="problem-stat">
+        <span class="stat-number">5×</span>
+        <span class="stat-label">more expensive to acquire a new guest than retain an existing one</span>
+      </div>
+      <div class="problem-stat">
+        <span class="stat-number">₹22L</span>
+        <span class="stat-label">average annual OTA commission loss per property</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution-section" id="features">
+  <div class="section-tag">The Solution</div>
+  <h2 class="section-title">AI-Powered Guest<br><em>Marketing Automation</em></h2>
+  <p class="section-sub">GuestIQ connects to your hotel CRM, analyzes every guest interaction, and automatically creates hyper-personalized campaigns that drive bookings.</p>
+
+  <div class="solution-flow">
+    <div class="flow-step reveal">
+      <div class="step-num">01</div>
+      <h3>Connect Your Hotel CRM</h3>
+      <p>GuestIQ integrates with your existing CRM and PMS to pull rich guest behavior data in real time.</p>
+      <div class="crm-tags">
+        <span class="crm-tag">Past Stays</span>
+        <span class="crm-tag">Room Preferences</span>
+        <span class="crm-tag">Spa Visits</span>
+        <span class="crm-tag">F&amp;B Spend</span>
+        <span class="crm-tag">Seasonality</span>
+      </div>
+    </div>
+    <div class="flow-step reveal reveal-delay-1">
+      <div class="step-num">02</div>
+      <h3>AI Analyzes &amp; Segments</h3>
+      <p>The AI engine processes behavioral patterns and automatically groups guests into intelligent segments with unique preferences and booking triggers.</p>
+    </div>
+    <div class="flow-step reveal reveal-delay-2">
+      <div class="step-num">03</div>
+      <h3>Personalized Campaigns Fire</h3>
+      <p>Fully automated, hyper-personalized emails, Google ads, and social campaigns are deployed to each guest segment at the optimal moment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="features-header">
+    <div class="section-tag">Platform Features</div>
+    <h2 class="section-title">Every Tool You Need to<br><em>Convert Guests for Life</em></h2>
+  </div>
+
+  <!-- Feature 1 -->
+  <div class="feature-block reveal">
+    <div>
+      <span class="feature-number">Feature 01</span>
+      <h3>AI Guest Segmentation</h3>
+      <p>The system automatically segments your entire guest database based on behavioral signals — not just demographics. Every guest is placed in the right segment automatically, so every message feels personally crafted.</p>
+    </div>
+    <div class="feature-ui">
+      <div style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">Guest Segments · 12,460 Guests</div>
+      <div class="segments-list">
+        <div class="segment-row">
+          <span class="seg-icon">💼</span>
+          <span class="seg-name">Business Travelers</span>
+          <span class="seg-count">3,863</span>
+          <span class="seg-badge">31%</span>
+        </div>
+        <div class="segment-row">
+          <span class="seg-icon">👨‍👩‍👧</span>
+          <span class="seg-name">Family Vacation Guests</span>
+          <span class="seg-count">3,115</span>
+          <span class="seg-badge">25%</span>
+        </div>
+        <div class="segment-row">
+          <span class="seg-icon">🧖</span>
+          <span class="seg-name">Spa Lovers</span>
+          <span class="seg-count">2,243</span>
+          <span class="seg-badge">18%</span>
+        </div>
+        <div class="segment-row">
+          <span class="seg-icon">🌙</span>
+          <span class="seg-name">Weekend Stay Guests</span>
+          <span class="seg-count">1,744</span>
+          <span class="seg-badge">14%</span>
+        </div>
+        <div class="segment-row">
+          <span class="seg-icon">👑</span>
+          <span class="seg-name">Luxury Suite Guests</span>
+          <span class="seg-count">1,495</span>
+          <span class="seg-badge">12%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature 2 -->
+  <div class="feature-block reverse reveal">
+    <div class="feature-ui">
+      <div style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">AI Campaign Preview</div>
+      <div class="guest-profile">
+        <div class="guest-avatar">SJ</div>
+        <div>
+          <div class="guest-name">Sarah Johnson</div>
+          <div class="guest-meta">Previous stay · Deluxe Room · Spa visits: 3 · Restaurant: 2</div>
+        </div>
+      </div>
+      <div class="ai-message">
+        <div class="ai-label">✦ AI Campaign Generated</div>
+        "Relax and Rejuvenate — Exclusive Spa Retreat Package Just for You, Sarah. Return to us this weekend and enjoy a complimentary spa session curated for your preferences."
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <span style="padding:4px 12px;border:1px solid var(--border);font-size:.68rem;color:var(--text-muted);">📧 Email</span>
+        <span style="padding:4px 12px;border:1px solid var(--border);font-size:.68rem;color:var(--text-muted);">📱 Instagram Ad</span>
+        <span style="padding:4px 12px;border:1px solid var(--border);font-size:.68rem;color:var(--text-muted);">🔍 Google Ad</span>
+        <span style="padding:4px 12px;border:1px solid rgba(201,168,76,.3);background:rgba(201,168,76,.06);font-size:.68rem;color:var(--gold);">✦ AI Personalized</span>
+      </div>
+    </div>
+    <div>
+      <span class="feature-number">Feature 02</span>
+      <h3>Smart Campaign Personalization</h3>
+      <p>GuestIQ's AI reads each guest's full profile — stay history, spa usage, dining behavior — and generates a completely personalized message for each individual. No templates. No guesswork.</p>
+    </div>
+  </div>
+
+  <!-- Feature 3 -->
+  <div class="feature-block reveal">
+    <div>
+      <span class="feature-number">Feature 03</span>
+      <h3>Automated Email &amp; Ad Campaigns</h3>
+      <p>Deploy personalized campaigns across every channel simultaneously — email, Google ads, and social media — all from a single dashboard. The AI manages targeting, copy, and timing automatically.</p>
+    </div>
+    <div class="feature-ui">
+      <div style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">Active Campaign Examples</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="padding:14px 16px;background:var(--surface3);border:1px solid var(--border);border-left:3px solid var(--gold);">
+          <div style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Spa Guests</div>
+          <div style="font-size:.82rem;color:var(--text);">"Enjoy 20% Off Our Luxury Spa Weekend Package."</div>
+          <div style="font-size:.7rem;color:var(--text-muted);margin-top:4px;">📧 Email + 📱 Instagram · 2,243 recipients</div>
+        </div>
+        <div style="padding:14px 16px;background:var(--surface3);border:1px solid var(--border);border-left:3px solid var(--gold-dark);">
+          <div style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:4px;">Business Travelers</div>
+          <div style="font-size:.82rem;color:var(--text);">"Special Corporate Stay Package with Complimentary Breakfast."</div>
+          <div style="font-size:.7rem;color:var(--text-muted);margin-top:4px;">📧 Email + 🔍 Google · 3,863 recipients</div>
+        </div>
+        <div style="padding:14px 16px;background:var(--surface3);border:1px solid var(--border);border-left:3px solid rgba(201,168,76,.4);">
+          <div style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(201,168,76,.6);margin-bottom:4px;">Family Guests</div>
+          <div style="font-size:.82rem;color:var(--text);">"Family Summer Escape — Kids Stay Free."</div>
+          <div style="font-size:.7rem;color:var(--text-muted);margin-top:4px;">📧 Email + 📱 Facebook · 3,115 recipients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature 4 -->
+  <div class="feature-block reverse reveal">
+    <div class="feature-ui">
+      <div style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">Direct Booking Offer</div>
+      <div style="padding:24px;background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.02));border:1px solid rgba(201,168,76,.25);text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);margin-bottom:8px;font-style:italic;">For Returning Guests Only</div>
+        <div style="font-size:.9rem;color:var(--text);line-height:1.6;margin-bottom:20px;">"As a valued returning guest, enjoy exclusive direct booking perks including complimentary breakfast and room upgrades."</div>
+        <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+          <div style="text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);">🍳</div>
+            <div style="font-size:.7rem;color:var(--text-muted);margin-top:4px;">Free Breakfast</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);">🛏️</div>
+            <div style="font-size:.7rem;color:var(--text-muted);margin-top:4px;">Room Upgrade</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);">💎</div>
+            <div style="font-size:.7rem;color:var(--text-muted);margin-top:4px;">Priority Check-in</div>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding:10px 0;border-top:1px solid var(--border);">
+          <div style="font-size:.72rem;color:var(--text-dim);">vs OTA booking · Save ₹3,200 on commission</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="feature-number">Feature 04</span>
+      <h3>Direct Booking Optimization</h3>
+      <p>GuestIQ intelligently identifies past guests browsing OTA platforms and serves them exclusive direct-booking offers — recovering lost commissions and reinforcing guest loyalty simultaneously.</p>
+    </div>
+  </div>
+
+  <!-- Feature 5 -->
+  <div class="feature-block reveal">
+    <div>
+      <span class="feature-number">Feature 05</span>
+      <h3>Smart Timing Engine</h3>
+      <p>The AI determines the perfect moment to reach each guest — based on their own booking cycles, seasonal patterns, and behavioral signals. Messages arrive exactly when guests are most ready to book.</p>
+    </div>
+    <div class="feature-ui">
+      <div style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">Intelligent Send Timing</div>
+      <div class="timing-cards">
+        <div class="timing-card">
+          <div class="timing-dot"></div>
+          <div class="timing-text"><strong>April trigger:</strong> Summer holiday packages sent to families — 10 weeks before peak season</div>
+        </div>
+        <div class="timing-card">
+          <div class="timing-dot"></div>
+          <div class="timing-text"><strong>Thursday trigger:</strong> Spa promotions sent before long weekends — when consideration is highest</div>
+        </div>
+        <div class="timing-card">
+          <div class="timing-dot"></div>
+          <div class="timing-text"><strong>Anniversary trigger:</strong> Romantic stay offers sent 21 days before couple's stay anniversary</div>
+        </div>
+        <div class="timing-card">
+          <div class="timing-dot"></div>
+          <div class="timing-text"><strong>Reactivation trigger:</strong> Comeback promotion sent when guests have been inactive for 6 months</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dashboard-section" id="dashboard">
+  <div class="dashboard-header">
+    <div class="section-tag">Live Platform Preview</div>
+    <h2 class="section-title" style="text-align:center;">Your Hotel Marketing<br><em>Command Center</em></h2>
+  </div>
+
+  <div class="dashboard-wrapper reveal">
+    <div class="dashboard-topbar">
+      <div class="topbar-dot dot-red"></div>
+      <div class="topbar-dot dot-yellow"></div>
+      <div class="topbar-dot dot-green"></div>
+      <div class="topbar-title">GuestIQ Marketing Dashboard — The Grand Palace Hotel</div>
+      <div class="topbar-badges">
+        <span class="topbar-badge">Live</span>
+        <span class="topbar-badge">Q1 2025</span>
+      </div>
+    </div>
+
+    <div class="dashboard-body">
+      <div class="dash-sidebar">
+        <div class="sidebar-section">
+          <span class="sidebar-label">Overview</span>
+          <div class="sidebar-item active"><span class="icon">◆</span> Dashboard</div>
+          <div class="sidebar-item"><span class="icon">○</span> Analytics</div>
+        </div>
+        <div class="sidebar-section">
+          <span class="sidebar-label">Marketing</span>
+          <div class="sidebar-item"><span class="icon">○</span> Campaigns</div>
+          <div class="sidebar-item"><span class="icon">○</span> Segments</div>
+          <div class="sidebar-item"><span class="icon">○</span> Automation</div>
+        </div>
+        <div class="sidebar-section">
+          <span class="sidebar-label">Guests</span>
+          <div class="sidebar-item"><span class="icon">○</span> Guest CRM</div>
+          <div class="sidebar-item"><span class="icon">○</span> Profiles</div>
+        </div>
+        <div class="sidebar-section">
+          <span class="sidebar-label">Settings</span>
+          <div class="sidebar-item"><span class="icon">○</span> Integrations</div>
+          <div class="sidebar-item"><span class="icon">○</span> Account</div>
+        </div>
+      </div>
+
+      <div class="dash-main">
+        <div class="metrics-row">
+          <div class="metric-card">
+            <div class="metric-label">Guests in CRM</div>
+            <div class="metric-value">12,460</div>
+            <div class="metric-change">↑ 8% this month</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Active Campaigns</div>
+            <div class="metric-value">18</div>
+            <div class="metric-change">↑ 3 new this week</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Direct Bookings</div>
+            <div class="metric-value">624</div>
+            <div class="metric-change">↑ 28% vs last month</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Campaign Revenue</div>
+            <div class="metric-value gold">₹48.5L</div>
+            <div class="metric-change">↑ 34% vs last quarter</div>
+          </div>
+        </div>
+
+        <div class="dash-charts">
+          <div class="chart-card">
+            <div class="chart-title">Guest Segmentation</div>
+            <div class="donut-chart">
+              <div class="donut"></div>
+              <div class="donut-legend">
+                <div class="legend-item"><div class="legend-dot" style="background:#C9A84C"></div>Business · 31%</div>
+                <div class="legend-item"><div class="legend-dot" style="background:#E8CC7A"></div>Families · 25%</div>
+                <div class="legend-item"><div class="legend-dot" style="background:#9A7A2E"></div>Spa · 18%</div>
+                <div class="legend-item"><div class="legend-dot" style="background:rgba(201,168,76,.4)"></div>Weekend · 14%</div>
+                <div class="legend-item"><div class="legend-dot" style="background:rgba(201,168,76,.2)"></div>Luxury · 12%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-title">Campaign Performance</div>
+            <table class="campaign-table">
+              <thead>
+                <tr>
+                  <th>Campaign</th>
+                  <th>Audience</th>
+                  <th>Status</th>
+                  <th>Revenue</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Spa Retreat Offer</td>
+                  <td>Spa Guests</td>
+                  <td><span class="status-badge">Active</span></td>
+                  <td class="revenue">₹8.4L</td>
+                </tr>
+                <tr>
+                  <td>Family Summer Escape</td>
+                  <td>Families</td>
+                  <td><span class="status-badge">Active</span></td>
+                  <td class="revenue">₹12.2L</td>
+                </tr>
+                <tr>
+                  <td>Weekend Luxury Package</td>
+                  <td>Couples</td>
+                  <td><span class="status-badge">Active</span></td>
+                  <td class="revenue">₹6.9L</td>
+                </tr>
+                <tr>
+                  <td>Corporate Stay Deal</td>
+                  <td>Business</td>
+                  <td><span class="status-badge">Active</span></td>
+                  <td class="revenue">₹11.8L</td>
+                </tr>
+                <tr>
+                  <td>Comeback Promotion</td>
+                  <td>Inactive 6M+</td>
+                  <td><span class="status-badge">Active</span></td>
+                  <td class="revenue">₹9.2L</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMATION -->
+<section class="automation-section" id="automation">
+  <div class="section-tag">Smart Rules Engine</div>
+  <h2 class="section-title">Set the Rules.<br><em>Let AI Do the Rest.</em></h2>
+  <p class="section-sub">Configure simple behavioral triggers and let GuestIQ's automation engine handle every campaign — 24/7, without manual intervention.</p>
+
+  <div class="rules-grid">
+    <div class="rule-card reveal">
+      <div class="rule-trigger">
+        <span class="rule-icon">🧖</span>
+        <span class="rule-label">Automation Rule 01</span>
+      </div>
+      <div class="rule-if"><strong>IF</strong> guest used spa during last stay</div>
+      <div class="arrow">↓</div>
+      <div class="rule-then">✦ Send personalized spa retreat package offer 30 days after checkout</div>
+    </div>
+    <div class="rule-card reveal reveal-delay-1">
+      <div class="rule-trigger">
+        <span class="rule-icon">💼</span>
+        <span class="rule-label">Automation Rule 02</span>
+      </div>
+      <div class="rule-if"><strong>IF</strong> guest booked a business/weekday stay</div>
+      <div class="arrow">↓</div>
+      <div class="rule-then">✦ Send weekday corporate package with conference room and breakfast</div>
+    </div>
+    <div class="rule-card reveal reveal-delay-2">
+      <div class="rule-trigger">
+        <span class="rule-icon">💍</span>
+        <span class="rule-label">Automation Rule 03</span>
+      </div>
+      <div class="rule-if"><strong>IF</strong> guest anniversary is within 30 days</div>
+      <div class="arrow">↓</div>
+      <div class="rule-then">✦ Send romantic stay package with champagne and couple's spa offer</div>
+    </div>
+    <div class="rule-card reveal reveal-delay-3">
+      <div class="rule-trigger">
+        <span class="rule-icon">⏰</span>
+        <span class="rule-label">Automation Rule 04</span>
+      </div>
+      <div class="rule-if"><strong>IF</strong> guest has been inactive for 6+ months</div>
+      <div class="arrow">↓</div>
+      <div class="rule-then">✦ Send exclusive "We Miss You" comeback promotion with special discount</div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+  <div style="text-align:center;margin-bottom:20px;">
+    <div class="section-tag" style="display:inline-block;">Measurable Impact</div>
+  </div>
+  <h2 class="section-title" style="text-align:center;">Real Revenue Results<br>for <em>Luxury Properties</em></h2>
+
+  <div class="benefits-grid">
+    <div class="benefit-item reveal">
+      <span class="benefit-num">↑ 34%</span>
+      <h4>Higher Repeat Bookings</h4>
+      <p>AI-driven re-engagement campaigns consistently double and triple repeat guest rates.</p>
+    </div>
+    <div class="benefit-item reveal reveal-delay-1">
+      <span class="benefit-num">↑ 28%</span>
+      <h4>More Direct Bookings</h4>
+      <p>Reducing OTA dependency means every booking generates maximum revenue for the property.</p>
+    </div>
+    <div class="benefit-item reveal reveal-delay-2">
+      <span class="benefit-num">4.8×</span>
+      <h4>Better Guest Experience</h4>
+      <p>Personalized outreach signals care and exclusivity — the hallmarks of luxury hospitality.</p>
+    </div>
+    <div class="benefit-item reveal reveal-delay-3">
+      <span class="benefit-num">₹22L</span>
+      <h4>Annual Commission Saved</h4>
+      <p>Recovering OTA commissions through direct booking optimization delivers immediate ROI.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div style="text-align:center;">
+    <div class="section-tag" style="display:inline-block;">Simple Pricing</div>
+    <h2 class="section-title">Plans for Every<br><em>Luxury Property</em></h2>
+    <p class="section-sub" style="margin: 0 auto;">Start driving direct bookings and guest loyalty from day one — no setup fees, no contracts.</p>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">₹9,999<span>/mo</span></div>
+      <div class="plan-period">Up to 2,000 guests in CRM</div>
+      <ul class="plan-features">
+        <li>AI Guest Segmentation</li>
+        <li>Email Campaign Automation</li>
+        <li>5 Automation Rules</li>
+        <li>Basic Analytics Dashboard</li>
+        <li>Email Support</li>
+      </ul>
+      <a href="#demo" class="plan-btn">Get Started</a>
+    </div>
+
+    <div class="pricing-card featured reveal reveal-delay-1">
+      <div class="featured-badge">Most Popular</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-price">₹19,999<span>/mo</span></div>
+      <div class="plan-period">Up to 10,000 guests in CRM</div>
+      <ul class="plan-features">
+        <li>Everything in Starter</li>
+        <li>AI Campaign Personalization</li>
+        <li>Multi-channel Marketing</li>
+        <li>Google &amp; Social Ad Integration</li>
+        <li>Advanced Analytics</li>
+        <li>Priority Support</li>
+      </ul>
+      <a href="#demo" class="plan-btn">Get Started</a>
+    </div>
+
+    <div class="pricing-card reveal reveal-delay-2">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price">Custom</div>
+      <div class="plan-period">Unlimited guests · Multi-property</div>
+      <ul class="plan-features">
+        <li>Everything in Growth</li>
+        <li>Full Hotel CRM Integration</li>
+        <li>Advanced AI Automation</li>
+        <li>Custom Segments &amp; Rules</li>
+        <li>Dedicated Account Manager</li>
+        <li>White-label Options</li>
+      </ul>
+      <a href="#demo" class="plan-btn">Contact Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="demo">
+  <div class="footer-cta reveal">
+    <h2>Book a Personalized Demo</h2>
+    <p>See GuestIQ in action with real data from a property similar to yours.</p>
+    <div class="demo-form">
+      <input type="text" class="demo-input" placeholder="Your name">
+      <input type="email" class="demo-input" placeholder="Work email">
+      <input type="text" class="demo-input" placeholder="Hotel name">
+      <button class="btn-primary" onclick="this.textContent='✦ Request Sent!'" style="cursor:pointer;font-family:inherit;">Request Demo</button>
+    </div>
+  </div>
+
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Guest<span>IQ</span></span>
+      <p>AI-powered personalized marketing for luxury hotels and resorts. Drive direct bookings, increase guest loyalty, and eliminate OTA dependency.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Platform</h5>
+      <ul>
+        <li><a href="#">AI Segmentation</a></li>
+        <li><a href="#">Campaign Builder</a></li>
+        <li><a href="#">Automation Rules</a></li>
+        <li><a href="#">Analytics</a></li>
+        <li><a href="#">Integrations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Case Studies</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Status</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 GuestIQ Technologies Pvt. Ltd. All rights reserved.</span>
+    <span>Designed for luxury hospitality · Made in India</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(10,10,15,0.97)';
+      nav.style.borderBottomColor = 'rgba(201,168,76,0.15)';
+    } else {
+      nav.style.background = '';
+      nav.style.borderBottomColor = '';
+    }
+  });
+
+  // Animated counters
+  function animateCounter(el, target, prefix = '', suffix = '') {
+    let start = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        start = target;
+        clearInterval(timer);
+      }
+      el.textContent = prefix + Math.floor(start).toLocaleString('en-IN') + suffix;
+    }, 16);
+  }
+
+  const metricObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const values = ['12,460', '18', '624', '₹48.5L'];
+        document.querySelectorAll('.metric-value').forEach((el, i) => {
+          el.style.opacity = '0';
+          setTimeout(() => {
+            el.style.transition = 'opacity 0.5s';
+            el.style.opacity = '1';
+          }, i * 150);
+        });
+        metricObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const dashSection = document.querySelector('.dashboard-wrapper');
+  if (dashSection) metricObserver.observe(dashSection);
+</script>
+</body>
+</html>
